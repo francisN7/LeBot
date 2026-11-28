@@ -22,7 +22,7 @@ NativeWind.
    - criar/atualizar um ADR se a decisão for relevante;
    - escrever a spec da próxima sessão;
    - commitar com `SNN: resumo curto`, numeração conforme
-     `docs/roadmap/README.md` (push só com OK do dono).
+     `docs/roadmap/README.md`; sem push (quem envia é o dono).
 5. Contexto cheio no meio da sessão: salve o estado em `CURRENT.md` e recomece.
 6. Revisão profunda de todos os `.md` é a skill `docs-review`: só sob pedido
    explícito. Criar ou migrar a estrutura é a `project-context-init`.
@@ -59,7 +59,7 @@ validação vermelha atrás do selo.
 - Lógica do plano é determinística e testada; nada de IA no MVP.
 - Arquivos gerados não são editados à mão: `src/lib/isbn-ranges.ts`,
   `drizzle/*.sql` e `drizzle/migrations.js`.
-- Commits pequenos, um por sessão.
+- Commits pequenos: um por sessão; em sessão grande, um por lote, com `SNN:`.
 
 ## Comandos
 
@@ -89,7 +89,7 @@ security updates*. Em sessão de release: `npx expo install --check`,
 - [ ] funciona no Android (Expo Go ou APK)
 - [ ] docs afetados atualizados
 - [ ] `CURRENT.md` e roadmap atualizados; `CHANGELOG.md` se houve mudança visível
-- [ ] commit feito (push só com OK do dono)
+- [ ] commit local feito (push fica com o dono)
 
 ## Segurança (repo público)
 

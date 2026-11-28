@@ -1,14 +1,14 @@
 # Estado atual
 
 > Handoff entre sessões. Atualizar no fim de toda sessão. Manter ≤60 linhas.
-> `Retorno:` é o hash do commit em que a próxima sessão começa.
+> `Retorno:` é o hash do commit em que a sessão começou (ponto de retorno).
 
 ## Sessão
 
 - **Última concluída:** S14c — leveza I, medida no APK (2026-11-26).
 - **Próxima:** S14d — prova Skia (`docs/sessions/S14d-prova-skia.md`).
 - **Ciclo:** pós-MVP em `docs/roadmap/main.md` (Fase 14); MVP em `0001-mvp.md`.
-- **Retorno:** `6c05b5f` — S14c: animacao com fim, pausa fora de foco e medidores.
+- **Retorno:** `e46c225` — S14b: analise de desempenho, orcamento (ADR 0029).
 
 ## Pronto
 
