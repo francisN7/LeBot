@@ -57,6 +57,7 @@ validação vermelha atrás do selo.
 - Sem `any`. Validação de borda com Zod.
 - Telas não falam SQL: sempre via repositório.
 - Lógica do plano é determinística e testada; nada de IA no MVP.
+- Antes de mudar código, leia em `docs/reference/` o manifesto e as regras de código; no visual, também as de design (subagentes `pesquisador-de-referencias` no passo 2, `verificador-visual` no 6). Em conflito, o projeto vence. São cópias: não editar aqui; atualizar com a skill `sincronizar-regras`.
 - Arquivos gerados não são editados à mão: `src/lib/isbn-ranges.ts`,
   `drizzle/*.sql` e `drizzle/migrations.js`.
 - Commits pequenos: um por sessão; em sessão grande, um por lote, com `SNN:`.
