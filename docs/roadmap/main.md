@@ -100,13 +100,15 @@ Nenhum item.
 
 ## Manutenção
 
-- **Advisories do npm/Dependabot.** 4 alertas abertos, todos no toolchain Node
-  (`minimatch`, `glob`, `esbuild`, `deepmerge`); nenhum entra no APK. Fazer junto
-  da próxima atualização de SDK, **nunca** com `npm audit fix --force`. Aceite:
+- **Advisories do npm/Dependabot.** Em 2026-12-25: 15 alertas no GitHub; no
+  `npm audit`, 38 (1 crítica, 8 altas), iguais antes e depois do `expo` 58.1.5.
+  Falta avaliar o que entra no APK: `ws` vem também pelo `react-native`, e
+  `domutils`, pelo `react-native-svg`. **Nunca** `npm audit fix --force`. Aceite:
   `npm audit` sem média/alta ou cada exceção justificada.
 - **Dependabot.** Só alertas e security updates (ADR 0005).
 - **SDK/React Native.** Sessão de release quando o Expo pedir; rodar
-  `npx expo install --check` e a tríade de validação (a S13f alinhou o SDK 58).
+  `npx expo install --check` e a tríade de validação (último: `expo` 58.1.5 e
+  `react-native` 0.88.2, 2026-12-25).
 
 ## Gatilhos (não são backlog)
 
