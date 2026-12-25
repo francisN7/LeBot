@@ -9,8 +9,9 @@
  * 4. histórico disfarçado de referência ("## Cobertura da SXX") em docs/reference/;
  * 5. títulos do backlog em docs/roadmap/main.md ("## Backlog" e as duas partes).
  *
- * Escopo: *.md na raiz e em docs/. Sem checagem de link nos históricos:
- * CHANGELOG.md, docs/releases/, o corpo dos ADRs e docs/sessions/ (a spec cita
+ * Escopo: *.md na raiz e em docs/; com SCAN_ROOT_DIRS = true, também nas
+ * outras pastas da raiz (menos as ocultas e as de SKIP_DIRS e BUILD_DIRS). Sem checagem de
+ * link nos históricos: CHANGELOG.md, docs/releases/, o corpo dos ADRs e docs/sessions/ (a spec cita
  * arquivos que ainda vão existir). O índice docs/adr/README.md é checado.
  *
  * Gêmeo em Python: scripts/check_docs.py (mesmas regras, mesma saída).
@@ -36,30 +37,36 @@ const SKIP_DIRS = new Set([
   'output',
   'tmp',
 ]);
+// Build e dependências de outras stacks: puladas só fora de docs/.
+const BUILD_DIRS = ['.gradle', 'bin', 'obj', 'target', 'vendor'];
+// true em projeto com .md em outras pastas da raiz (ex.: uma pasta por plugin).
+const SCAN_ROOT_DIRS = false;
 const SKIP_LINKS = ['CHANGELOG.md', 'docs/releases/', 'docs/sessions/'];
 const NO_PLACEHOLDER_CHECK = ['docs/sessions/_TEMPLATE.md'];
+// Specs concluídas de projeto sem Git: registro, fora do orçamento e dos placeholders.
+const DONE_DIR = 'docs/sessions/concluidas/';
 const BUDGETS = [
   { file: 'AGENTS.md', max: 100 },
   { file: 'docs/state/CURRENT.md', max: 60 },
 ];
 const SESSION_MAX = 90;
-const PLACEHOLDER = /\{\{[A-Z][A-Z0-9_/]*\}\}/;
 const BACKLOG_HEADINGS = [
   '## Backlog',
   '### Do ciclo, em ordem',
   '### Sem ordem definida',
 ];
+const PLACEHOLDER = /\{\{[A-Z][A-Z0-9_/]*\}\}/;
 
 const errors = [];
 let checkedFiles = 0;
 let checkedLinks = 0;
 
-function walk(dir) {
+function walk(dir, skip = SKIP_DIRS) {
   const files = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name))
-        files.push(...walk(path.join(dir, entry.name)));
+      if (!skip.has(entry.name))
+        files.push(...walk(path.join(dir, entry.name), skip));
     } else if (entry.name.endsWith('.md')) {
       files.push(path.join(dir, entry.name));
     }
@@ -73,6 +80,17 @@ function collect() {
     .map((e) => path.join(root, e.name));
   const docs = path.join(root, 'docs');
   if (existsSync(docs)) files.push(...walk(docs));
+  if (SCAN_ROOT_DIRS) {
+    const skip = new Set([...SKIP_DIRS, ...BUILD_DIRS]);
+    for (const entry of readdirSync(root, { withFileTypes: true })) {
+      const ignored =
+        entry.name === 'docs' ||
+        entry.name.startsWith('.') ||
+        skip.has(entry.name);
+      if (entry.isDirectory() && !ignored)
+        files.push(...walk(path.join(root, entry.name), skip));
+    }
+  }
   return files;
 }
 
@@ -131,7 +149,11 @@ function checkBudget(file) {
     if (lines > budget.max)
       errors.push(`${rel}: ${lines} linhas (máx. ${budget.max})`);
   }
-  if (rel.startsWith('docs/sessions/') && !rel.endsWith('_TEMPLATE.md')) {
+  if (
+    rel.startsWith('docs/sessions/') &&
+    !rel.startsWith(DONE_DIR) &&
+    !rel.endsWith('_TEMPLATE.md')
+  ) {
     const lines = lineCount(file);
     if (lines > SESSION_MAX)
       errors.push(`${rel}: ${lines} linhas (spec máx. ${SESSION_MAX})`);
@@ -140,7 +162,7 @@ function checkBudget(file) {
 
 function checkPlaceholders(file) {
   const rel = relative(file);
-  if (NO_PLACEHOLDER_CHECK.includes(rel)) return;
+  if (NO_PLACEHOLDER_CHECK.includes(rel) || rel.startsWith(DONE_DIR)) return;
   readFileSync(file, 'utf8')
     .split(/\r?\n/)
     .forEach((line, index) => {

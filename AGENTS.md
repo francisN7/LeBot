@@ -34,8 +34,8 @@ Estado: `docs/state/CURRENT.md` · futuro: `docs/roadmap/main.md` · decisões:
 
 Toda resposta que conclui trabalho termina com um selo: **Sessão fechada**
 (encerramento aplicado), **Sessão aberta** (peça "encerrar sessão") ou **Sem
-sessão** (ajuste que não mexe em `CURRENT` nem no roadmap). Nunca esconder
-validação vermelha atrás do selo.
+sessão** (trabalho fora de uma sessão do roadmap, mesmo que corrija `CURRENT` ou
+roadmap). Nunca esconder validação vermelha atrás do selo.
 
 ## Estrutura
 
