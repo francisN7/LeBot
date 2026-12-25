@@ -21,6 +21,7 @@ andam depois (S14i+). O stack fica (ADR 0029 e adendo da S14c).
 | S14a | Code tour em `docs/guide/code-tour.md` (7 paradas + convenções de tamanho, imports e comentário) e `npm run code:report` com linha de base: 150 arquivos/16.095 linhas, 12 acima de 250, 26 imports profundos entre features | `code:report` lista top 10, pastas e imports cruzados; tour linkado no mapa e no AGENTS; só docs e script novo; lint, typecheck, 517 testes e docs verdes | [x] |
 | S14b | Análise de desempenho em `docs/reference/performance.md`: APK `v0.2.1` (`e44b2c…3ab6`) no edge 50 ultra com 3 reais, 3/200/1.000 fictícios; causas: loops `withRepeat(-1)` sem pausa (aba escondida 90% de um núcleo), lombada SVG animada, Ordem O(n) (2,3 s com 1.000) e fade de 400 ms da splash; caminho A (ajustar no stack) e orçamento na ADR 0029 | Medições com hash do APK; decisão do dono registrada; S14c/S14d novas; nenhuma mudança no app; `docs:check` verde | [x] |
 | S14c | Leveza I: gate `useAmbientMotion` (foco + "reduzir movimento") em `Mascot`, `Spine`, `SpineArtwork`, `SpineFace`, `BookCover` e `QueueRow`, sem `withRepeat(-1)`; medidores boot/abas/parado/threads/roda em `scripts/`; medição no APK `6c05b5f` (`06187f32…8ef8`); custo fixo do RN achado; pesquisa de animação leve; adendo na ADR 0029 | Abas paradas com 0 quadros e CPU no custo fixo (~10%); aba escondida sem custo extra; rolagem f200 4% / P95 20 ms e PSS 236 MiB (melhor que a S14b); roda não comparável (script a calibrar); 540 testes, lint, typecheck e docs verdes. O app ficou sem vida: o dono pediu vida em intervalos | [x] |
+| S14k | Backlog nas duas partes (**Do ciclo, em ordem** com os 10 itens, por decisão do dono; **Sem ordem definida** vazia) e `docs:check` exigindo os três títulos | 10 itens antes e depois; sem cada um dos três títulos o check falha, com eles passa; lint, typecheck, 540 testes e docs verdes | [x] |
 | S14d | Prova Skia: lombada 3D flutuante em `@shopify/react-native-skia` (rosto, tassel, brilho, piscada), A/B com a de SVG no mesmo APK por interruptor experimental; calibrar `measure-wheel.sh` | Pior caso (todas as visíveis animando, f200): CPU Skia ≤ metade da SVG, rolagem sem piora, PSS ≤ 250 MiB; dono aprova o visual; ADR 0030 com a decisão | [ ] |
 | S14e | Leveza II: Ordem sem trabalho O(n) na montagem (profiler antes), fade da splash ~150 ms e APK por ABI | Orçamento de boot, 1ª visita e PSS da ADR 0029 | [ ] |
 | S14f | Arte viva I: lombadas e capas na tecnologia aprovada na S14d, com vida em intervalos ("maestro": uma animação por vez por tela) | Orçamento de parado do adendo da S14c; dono confere a vida no aparelho | [ ] |
@@ -29,10 +30,10 @@ andam depois (S14i+). O stack fica (ADR 0029 e adendo da S14c).
 | S14i | Refactor piloto de `settings/backup/format.ts` (~660 linhas): separar parse/validate/serialize | Testes verdes; formato do backup inalterado | [ ] |
 | S14j+ | Refactors restantes, um por sessão, na ordem do `code-report`: `QueueScreen` (~440), `EstanteScreen` (~410). `SpineArtwork` sai: é reescrita na S14f | Testes verdes; sem mudar comportamento | [ ] |
 
-Ordem: a tabela, depois as fases do backlog na ordem abaixo. A ordem segue
-**valor para o leitor × custo × risco**: primeiro o que deixa as próximas sessões
-mais baratas, depois o que mais dói no uso diário. Um item só vira sessão quando
-a fase é escolhida.
+Ordem: a tabela, depois os itens de **Do ciclo, em ordem**, no backlog. A ordem
+segue **valor para o leitor × custo × risco**: primeiro o que deixa as próximas
+sessões mais baratas, depois o que mais dói no uso diário. Item de **Sem ordem
+definida** só vira sessão quando o dono o puser no ciclo.
 
 Ao concluir uma sessão, a linha recebe a entrega observável e o aceite
 verificado, e o estado vira `[x]`. Ao fechar o ciclo, este arquivo vira
@@ -40,20 +41,27 @@ verificado, e o estado vira `[x]`. Ao fechar o ciclo, este arquivo vira
 
 ## Backlog
 
-| Fase | Item | Custo | Pré-requisito |
-|---|---|---|---|
-| 15 — Cadastro sem digitação | **P1** — Busca por ISBN (detalhe abaixo) | M | escolher a API; ADR da exceção ao offline-first |
-| 16 — Conforto visual | Temas: escuro + paletas (papel amarelado, alto contraste, sazonais), tokens de superfície e contraste revisado nas quatro abas e nas lombadas | M | gêneros já guardam `color_dark` |
-| 16 — Conforto visual | Acessibilidade: leitor de tela (rótulos e ações), contraste, alvo de toque mínimo e "reduzir movimento"; teste automatizado nos componentes principais | M | — |
-| 17 — Estante em escala | Grid ajustável 2/3/4 por linha, escolha em `settings`, capas e lombadas redimensionadas | P | definir se o botão mora no cabeçalho |
-| 17 — Estante em escala | Multisseleção: status, gênero, remover capa ou excluir; excluir e remover capa pedem confirmação dupla com contagem de 5 s | M | o toque longo no chip continua sendo a roda de status |
-| 18 — Ajuda e mascote | Botão (i) por aba: 2–3 frases para **quem chega agora**, com o LêBot "confuso" (reaproveitar `thinking`) | P | — |
-| 18 — Ajuda e mascote | → S14g. Vida do mascote: frases por contexto (plano pronto, meta batida, volta leve, estante vazia, busca sem resultado, backup, erro) com escolha determinística e animações por estado/tela | M | — |
-| 19 — Memória de leitura | Galeria de citações com busca e filtro por livro/gênero | P | `reviews.quote` já existe |
-| 19 — Memória de leitura | `finished_at` em `books`, com backfill e uso nas estatísticas (acaba com a data aproximada via `updated_at`) | P | — |
-| 20 — Código II | Refactors restantes por feature, um por sessão, com testes como rede | M cada | Fase 14 |
+O `Valor` é estimativa do agente; o dono ajusta. Cada item começa pela fase de
+origem.
 
-**Busca por ISBN.** Quando o **primeiro campo preenchido** do formulário é o
+### Do ciclo, em ordem
+
+| # | Item | Valor | Custo | Pré-requisito |
+|---|---|---|---|---|
+| 1 | Fase 15 — Cadastro sem digitação: **P1** — Busca por ISBN (detalhe abaixo) | alto | M | escolher a API; ADR da exceção ao offline-first |
+| 2 | Fase 16 — Conforto visual: Temas: escuro + paletas (papel amarelado, alto contraste, sazonais), tokens de superfície e contraste revisado nas quatro abas e nas lombadas | alto | M | gêneros já guardam `color_dark` |
+| 3 | Fase 16 — Conforto visual: Acessibilidade: leitor de tela (rótulos e ações), contraste, alvo de toque mínimo e "reduzir movimento"; teste automatizado nos componentes principais | alto | M | — |
+| 4 | Fase 17 — Estante em escala: Grid ajustável 2/3/4 por linha, escolha em `settings`, capas e lombadas redimensionadas | médio | P | definir se o botão mora no cabeçalho |
+| 5 | Fase 17 — Estante em escala: Multisseleção: status, gênero, remover capa ou excluir; excluir e remover capa pedem confirmação dupla com contagem de 5 s | médio | M | o toque longo no chip continua sendo a roda de status |
+| 6 | Fase 18 — Ajuda e mascote: Botão (i) por aba: 2–3 frases para **quem chega agora**, com o LêBot "confuso" (reaproveitar `thinking`) | médio | P | — |
+| 7 | Fase 18 — Ajuda e mascote: → S14g. Vida do mascote: frases por contexto (plano pronto, meta batida, volta leve, estante vazia, busca sem resultado, backup, erro) com escolha determinística e animações por estado/tela | médio | M | — |
+| 8 | Fase 19 — Memória de leitura: Galeria de citações com busca e filtro por livro/gênero | médio | P | `reviews.quote` já existe |
+| 9 | Fase 19 — Memória de leitura: `finished_at` em `books`, com backfill e uso nas estatísticas (acaba com a data aproximada via `updated_at`) | médio | P | — |
+| 10 | Fase 20 — Código II: Refactors restantes por feature, um por sessão, com testes como rede | médio | M cada | Fase 14 |
+
+#### Busca por ISBN
+
+Quando o **primeiro campo preenchido** do formulário é o
 ISBN, buscar título, autor, páginas e capa e preencher o formulário.
 
 - **Pré-requisitos:** escolher a API (Open Library ou Google Books), permissão
@@ -67,7 +75,9 @@ ISBN, buscar título, autor, páginas e capa e preencher o formulário.
   com API mockada e nenhum segredo no app.
 - **Não faz:** OCR de capa nem áudio.
 
-**Leveza e vida (S14b → S14h).** A S14b foi só análise e virou as sessões de
+#### Leveza e vida (S14b → S14h)
+
+A S14b foi só análise e virou as sessões de
 leveza (relatório em `reference/performance.md`, ADR 0029). A S14c tirou os
 loops e mostrou o app sem vida; a análise de vida que seria a S14e foi
 absorvida pelas sessões S14d (prova Skia), S14f, S14g e S14h (adendo da S14c na
@@ -83,6 +93,10 @@ ADR 0029).
 - **Aceite da S14b:** relatório em `docs/` com medições e evidências,
   decisões (ADR quando relevante) e itens novos no backlog; zero mudança de
   comportamento no app.
+
+### Sem ordem definida
+
+Nenhum item.
 
 ## Manutenção
 

@@ -5,17 +5,17 @@
 
 ## Sessão
 
-- **Última concluída:** S14c — leveza I, medida no APK (2026-11-26).
+- **Última concluída:** S14k — backlog em duas partes e check (2026-12-25).
 - **Próxima:** S14d — prova Skia (`docs/sessions/S14d-prova-skia.md`).
 - **Ciclo:** pós-MVP em `docs/roadmap/main.md` (Fase 14); MVP em `0001-mvp.md`.
-- **Retorno:** `e46c225` — S14b: analise de desempenho, orcamento (ADR 0029).
+- **Retorno:** `7f0233e` — docs: hook dos subagentes, agentes e regras de design 1.4.
 
 ## Pronto
 
 - MVP completo e `v0.2.1` no GitHub Releases (APK assinado, arm64 + armv7).
 - Docs por tipo (ADR 0028) com `npm run docs:check` no CI; README com telas
   fictícias (`docs/assets/screenshots/`).
-- Backlog auditado e priorizado com o dono em `docs/roadmap/main.md`.
+- Backlog em duas partes em `docs/roadmap/main.md`: os 10 itens são do ciclo.
 - Release manual (`tag` publica, ADR 0026); medidores em `scripts/measure-*.sh`.
 - Tour, convenções e linha de base do `code:report`: `docs/guide/code-tour.md`.
 - Desempenho: `reference/performance.md` + ADR 0029 (adendo S14c); gate de

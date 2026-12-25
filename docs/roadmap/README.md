@@ -7,8 +7,12 @@ Status: `[ ]` pendente · `[~]` em andamento · `[x]` concluída.
 - **Ciclo** agrupa fases com o mesmo objetivo; vive em `main.md` enquanto está
   ativo.
 - **Fase** agrupa sessões com o mesmo tema (ex.: documentação, código).
-- **Sessão** é uma entrega vertical + testes + docs + commit. Só nasce quando a
-  fase é escolhida; a spec é escrita no fim da sessão anterior.
+- **Sessão** é uma entrega vertical + testes + docs + commit. Nasce do
+  próximo item do ciclo; a spec é escrita no fim da sessão anterior.
+- **Backlog** (em `main.md`) tem sempre duas partes, e o `docs:check` exige os
+  títulos: **Do ciclo, em ordem** (o que falta para o ciclo fechar, na ordem de
+  execução) e **Sem ordem definida** (ideias que só entram no ciclo se o dono
+  disser e der a posição). Parte vazia mantém o título e diz "Nenhum item".
 - **Ordem** é definida pelo dono. Sem prioridade declarada, o agente pergunta em
   vez de reordenar por conta própria.
 
@@ -37,7 +41,9 @@ Status: `[ ]` pendente · `[~]` em andamento · `[x]` concluída.
    estiver na tabela de `main.md`.
 2. No encerramento, a linha da sessão em `main.md` recebe entrega, aceite e
    `[x]`, e a spec sai com `git rm`.
-3. Ciclo fechado: `git mv main.md NNNN-titulo.md`, cabeçalho de histórico, novo
+3. O ciclo só fecha com todas as sessões em `[x]` e os itens de **Do ciclo, em
+   ordem** concluídos ou retirados pelo dono.
+4. Ciclo fechado: `git mv main.md NNNN-titulo.md`, cabeçalho de histórico, novo
    `main.md` e uma linha na tabela acima.
 
 ## Definition of Ready (de uma spec)

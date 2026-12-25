@@ -6,7 +6,8 @@
  *    e blocos de código);
  * 2. orçamento de linhas: AGENTS.md, CURRENT.md e specs de sessão;
  * 3. {{PLACEHOLDER}} esquecido em qualquer .md (exceto docs/sessions/_TEMPLATE.md);
- * 4. histórico disfarçado de referência ("## Cobertura da SXX") em docs/reference/.
+ * 4. histórico disfarçado de referência ("## Cobertura da SXX") em docs/reference/;
+ * 5. títulos do backlog em docs/roadmap/main.md ("## Backlog" e as duas partes).
  *
  * Escopo: *.md na raiz e em docs/. Sem checagem de link nos históricos:
  * CHANGELOG.md, docs/releases/, o corpo dos ADRs e docs/sessions/ (a spec cita
@@ -43,6 +44,11 @@ const BUDGETS = [
 ];
 const SESSION_MAX = 90;
 const PLACEHOLDER = /\{\{[A-Z][A-Z0-9_/]*\}\}/;
+const BACKLOG_HEADINGS = [
+  '## Backlog',
+  '### Do ciclo, em ordem',
+  '### Sem ordem definida',
+];
 
 const errors = [];
 let checkedFiles = 0;
@@ -155,6 +161,20 @@ function checkReferenceHistory(file) {
   }
 }
 
+function checkBacklog() {
+  const roadmap = path.join(root, 'docs/roadmap/main.md');
+  if (!existsSync(roadmap)) return;
+  const lines = new Set(
+    readFileSync(roadmap, 'utf8')
+      .split(/\r?\n/)
+      .map((line) => line.trimEnd()),
+  );
+  for (const heading of BACKLOG_HEADINGS) {
+    if (!lines.has(heading))
+      errors.push(`docs/roadmap/main.md: falta o título "${heading}"`);
+  }
+}
+
 for (const file of collect()) {
   checkedFiles += 1;
   checkLinks(file);
@@ -162,6 +182,7 @@ for (const file of collect()) {
   checkPlaceholders(file);
   checkReferenceHistory(file);
 }
+checkBacklog();
 
 if (errors.length > 0) {
   console.error(
