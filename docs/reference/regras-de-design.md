@@ -1,6 +1,6 @@
 # Regras de Design
 
-**Versão:** 1.2 · **Atualizado em:** 10/12/2026
+**Versão:** 1.4 · **Atualizado em:** 22/12/2026
 
 Regras para pessoas e IAs criarem telas bonitas, modernas, fáceis de usar e acessíveis, em qualquer projeto. Valem para interface, experiência de uso, cores, letras, ícones, documentos visuais e animações. Leia este arquivo **antes de propor ou mudar o design**.
 
@@ -27,6 +27,37 @@ Use uma página interativa, no navegador, para o responsável **ver, testar e es
 10. **Registre a decisão** onde o projeto guarda suas decisões: valores exatos, estados, animações, motivos, opções recusadas, fontes, testes que faltam e plano B. O registro deve bastar sem a galeria.
 
 Se a tecnologia não permitir algo aprovado, **não troque por conta própria**. Mostre o problema e novas opções.
+
+### Cada escolha precisa ser entendida sozinha
+
+Quem escolhe não leu o plano, o registro de decisões nem o código, e pode abrir a galeria dias depois. Escreva para essa pessoa:
+
+- **No topo:** o que é a tela ou a peça, quando aparece, quem a usa, um exemplo concreto e o que já está aprovado e não está em discussão. Explique cada termo que a galeria usar.
+- **Em cada grupo:** o título é uma **pergunta completa** em linguagem comum (não "Filtros", e sim "Quais botões de filtro ficam acima da tabela?"). Junto dela, diga **do que se trata**, **onde aparece** na tela e **o que muda na prática** conforme a resposta.
+- **Em cada opção:** descreva o que a pessoa vai ver ou poder fazer, e o custo. Um código como "A1" é só um apelido, nunca substitui a descrição.
+- **Amostra:** mostre o que diferencia as opções e aponte a peça na tela inteira. Se a diferença só aparece depois de um clique, em outro caso ou em outro tamanho de tela, diga como vê-la.
+- **Teste:** alguém de fora da conversa consegue responder lendo só a galeria? Se não, reescreva. Vale também para perguntas de design feitas fora da galeria.
+
+### Botão de copiar as escolhas
+
+Um visualizador embutido pode mostrar a galeria como `data:`, fora de contexto seguro, e aí `navigator.clipboard` não existe: um botão que só usa essa API nunca funciona. Copie nesta ordem:
+
+```js
+// Chame direto no clique: depois de um `await`, o navegador já não aceita a cópia.
+async function copyText(field) {
+	field.focus();
+	field.select();
+	if (document.execCommand('copy')) return true;
+	try {
+		await navigator.clipboard.writeText(field.value);
+		return true;
+	} catch {
+		return false;
+	}
+}
+```
+
+Se voltar `false`, mantenha o texto selecionado e diga para usar Ctrl+C. `execCommand` está marcado como obsoleto, mas é o que funciona fora de contexto seguro.
 
 ## Organização e hierarquia
 - Comece pela tarefa mais importante. A pessoa deve saber logo onde está, o que importa e o que pode fazer
@@ -183,7 +214,9 @@ Há dois tipos de busca. **Não os confunda:**
 - [ ] Testei letras grandes, textos longos e contraste. Nenhuma informação depende só da cor
 - [ ] Conferi o começo, o meio e o fim das animações, os tempos totais e a opção de menos movimento
 - [ ] Testei as escolhas, os comentários, o resumo e os erros da página. Apaguei só as marcações dos meus testes
+- [ ] O botão de copiar funcionou com um clique real onde o responsável vai abrir a galeria, e conferi o que foi copiado
 - [ ] Nada está marcado. Há "Nenhuma, quero outras" em cada grupo de escolha única; em grupos com várias escolhas, dá para não marcar nada e comentar
+- [ ] Cada grupo é uma pergunta completa, com contexto, onde aparece e o que muda; alguém de fora da conversa entende sem perguntar
 - [ ] Os dados são fictícios, e eu disse o que **não** foi testado
 
 ## Antes de considerar o design pronto
