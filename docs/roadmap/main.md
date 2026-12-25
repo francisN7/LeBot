@@ -100,10 +100,14 @@ Nenhum item.
 
 ## Manutenção
 
-- **Advisories do npm/Dependabot.** Em 2026-12-25: 15 alertas no GitHub; no
-  `npm audit`, 38 (1 crítica, 8 altas), iguais antes e depois do `expo` 58.1.5.
-  Falta avaliar o que entra no APK: `ws` vem também pelo `react-native`, e
-  `domutils`, pelo `react-native-svg`. **Nunca** `npm audit fix --force`. Aceite:
+- **Advisories do npm/Dependabot.** Em 2026-12-25, 6 dos 14 alertas do GitHub
+  corrigidos (`cross-spawn`, `ws`, `semver`, `terser`). Os 8 restantes são
+  exceções: nenhum entra no pacote JS do Android (conferido pelo source map).
+  `css-what` (3) e `domutils` (1) vêm do CSS do `react-native-svg`, que o app não
+  usa; `minimatch` (2) e `glob` (1), do Expo e do Jest; `esbuild` (1), do
+  `drizzle-kit`. Rever a cada atualização de SDK ou se o app passar a usar
+  `react-native-svg/css`. **Nunca** `npm audit fix`: sem `--force` rebaixa o
+  Jest; com ele, o Expo. Correção pontual: `npm update <pacote>`. Aceite:
   `npm audit` sem média/alta ou cada exceção justificada.
 - **Dependabot.** Só alertas e security updates (ADR 0005).
 - **SDK/React Native.** Sessão de release quando o Expo pedir; rodar
